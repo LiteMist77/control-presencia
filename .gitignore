@@ -1,0 +1,16 @@
+target/
+out/
+build/
+bin/
+*.class
+*.jar
+*.war
+*.zip
+*.exe
+.idea/
+*.iws
+*.iml
+*.ipr
+.env
+.DS_Store
+Thumbs.db
