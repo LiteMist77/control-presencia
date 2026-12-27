@@ -31,7 +31,7 @@ public record ScheduleAssignments(List<Assignment> assignments) {
                 .map(Assignment::schedule);
     }
 
-    private boolean hasConflictWith(Assignment candidate) {
+    public boolean hasConflictWith(Assignment candidate) {
         return assignments.stream().anyMatch(assignment -> assignment.conflictsWith(candidate));
     }
 }
