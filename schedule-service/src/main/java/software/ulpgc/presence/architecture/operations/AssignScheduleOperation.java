@@ -1,16 +1,16 @@
 package software.ulpgc.presence.architecture.operations;
 
 import software.ulpgc.presence.architecture.Operation;
-import software.ulpgc.presence.architecture.errors.ScheduleAlreadyAssigned;
-import software.ulpgc.presence.architecture.errors.ScheduleNotFound;
+import software.ulpgc.presence.architecture.domain.exception.ScheduleAlreadyAssigned;
+import software.ulpgc.presence.architecture.domain.exception.ScheduleNotFound;
 import software.ulpgc.presence.architecture.events.ScheduleEventPublisher;
 import software.ulpgc.presence.architecture.model.assignment.Assignee;
 import software.ulpgc.presence.architecture.model.assignment.Assignment;
 import software.ulpgc.presence.architecture.model.assignment.Period;
 import software.ulpgc.presence.architecture.model.event.ScheduleAssigned;
 import software.ulpgc.presence.architecture.model.schedule.Schedule;
-import software.ulpgc.presence.architecture.ports.AssignmentStore;
-import software.ulpgc.presence.architecture.ports.ScheduleStore;
+import software.ulpgc.presence.architecture.ports.persistence.AssignmentStore;
+import software.ulpgc.presence.architecture.ports.persistence.ScheduleStore;
 
 import java.time.Clock;
 

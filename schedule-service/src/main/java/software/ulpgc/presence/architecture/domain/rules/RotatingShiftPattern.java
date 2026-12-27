@@ -1,4 +1,4 @@
-package software.ulpgc.presence.architecture.domain.patterns;
+package software.ulpgc.presence.architecture.domain.rules;
 
 import software.ulpgc.presence.architecture.model.schedule.WorkPattern;
 import software.ulpgc.presence.architecture.model.schedule.Workday;

@@ -2,11 +2,11 @@ package tests.operations;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import software.ulpgc.presence.architecture.domain.patterns.ContinuousPattern;
-import software.ulpgc.presence.architecture.errors.ScheduleAlreadyAssigned;
-import software.ulpgc.presence.architecture.errors.ScheduleAlreadyExists;
-import software.ulpgc.presence.architecture.errors.ScheduleNotAssigned;
-import software.ulpgc.presence.architecture.errors.ScheduleNotFound;
+import software.ulpgc.presence.architecture.domain.exception.ScheduleAlreadyAssigned;
+import software.ulpgc.presence.architecture.domain.exception.ScheduleAlreadyExists;
+import software.ulpgc.presence.architecture.domain.exception.ScheduleNotAssigned;
+import software.ulpgc.presence.architecture.domain.exception.ScheduleNotFound;
+import software.ulpgc.presence.architecture.domain.rules.ContinuousPattern;
 import software.ulpgc.presence.architecture.events.ScheduleEventPublisher;
 import software.ulpgc.presence.architecture.model.assignment.Period;
 import software.ulpgc.presence.architecture.model.assignment.Person;

@@ -1,7 +1,7 @@
 package software.ulpgc.presence.infrastructure.adapters.persistence;
 
 import software.ulpgc.presence.architecture.model.schedule.Schedule;
-import software.ulpgc.presence.architecture.ports.ScheduleStore;
+import software.ulpgc.presence.architecture.ports.persistence.ScheduleStore;
 
 import java.util.List;
 import java.util.Map;

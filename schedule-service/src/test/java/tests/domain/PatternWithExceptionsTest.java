@@ -1,8 +1,8 @@
 package tests.domain;
 
 import org.junit.jupiter.api.Test;
-import software.ulpgc.presence.architecture.domain.patterns.ContinuousPattern;
-import software.ulpgc.presence.architecture.domain.patterns.PatternWithExceptions;
+import software.ulpgc.presence.architecture.domain.rules.ContinuousPattern;
+import software.ulpgc.presence.architecture.domain.rules.PatternWithExceptions;
 import software.ulpgc.presence.architecture.model.schedule.TimeSlot;
 import software.ulpgc.presence.architecture.model.schedule.WorkPattern;
 import software.ulpgc.presence.architecture.model.schedule.Workday;

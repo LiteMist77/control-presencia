@@ -1,4 +1,4 @@
-package software.ulpgc.presence.architecture.ports;
+package software.ulpgc.presence.architecture.ports.persistence;
 
 import software.ulpgc.presence.architecture.model.schedule.Schedule;
 

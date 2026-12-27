@@ -1,4 +1,4 @@
-package software.ulpgc.presence.architecture.errors;
+package software.ulpgc.presence.architecture.domain.exception;
 
 public final class ScheduleNotFound extends RuntimeException {
 

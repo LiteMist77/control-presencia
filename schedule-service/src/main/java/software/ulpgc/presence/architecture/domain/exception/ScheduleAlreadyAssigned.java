@@ -1,4 +1,4 @@
-package software.ulpgc.presence.architecture.errors;
+package software.ulpgc.presence.architecture.domain.exception;
 
 import software.ulpgc.presence.architecture.model.assignment.Period;
 

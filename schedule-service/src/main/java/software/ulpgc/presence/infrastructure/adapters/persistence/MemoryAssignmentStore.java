@@ -2,7 +2,7 @@ package software.ulpgc.presence.infrastructure.adapters.persistence;
 
 import software.ulpgc.presence.architecture.model.assignment.Assignment;
 import software.ulpgc.presence.architecture.model.assignment.ScheduleAssignments;
-import software.ulpgc.presence.architecture.ports.AssignmentStore;
+import software.ulpgc.presence.architecture.ports.persistence.AssignmentStore;
 
 import java.util.concurrent.atomic.AtomicReference;
 

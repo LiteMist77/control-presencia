@@ -1,10 +1,10 @@
 package software.ulpgc.presence.architecture.operations;
 
 import software.ulpgc.presence.architecture.Operation;
-import software.ulpgc.presence.architecture.errors.ScheduleNotAssigned;
+import software.ulpgc.presence.architecture.domain.exception.ScheduleNotAssigned;
 import software.ulpgc.presence.architecture.model.assignment.Person;
 import software.ulpgc.presence.architecture.model.schedule.Workday;
-import software.ulpgc.presence.architecture.ports.AssignmentStore;
+import software.ulpgc.presence.architecture.ports.persistence.AssignmentStore;
 
 import java.time.LocalDate;
 

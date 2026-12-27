@@ -2,7 +2,7 @@ package software.ulpgc.presence.architecture.operations;
 
 import software.ulpgc.presence.architecture.Operation;
 import software.ulpgc.presence.architecture.model.schedule.Schedule;
-import software.ulpgc.presence.architecture.ports.ScheduleStore;
+import software.ulpgc.presence.architecture.ports.persistence.ScheduleStore;
 
 import java.util.List;
 

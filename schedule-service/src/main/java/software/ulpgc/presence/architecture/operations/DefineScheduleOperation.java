@@ -1,12 +1,12 @@
 package software.ulpgc.presence.architecture.operations;
 
 import software.ulpgc.presence.architecture.Operation;
-import software.ulpgc.presence.architecture.errors.ScheduleAlreadyExists;
+import software.ulpgc.presence.architecture.domain.exception.ScheduleAlreadyExists;
 import software.ulpgc.presence.architecture.events.ScheduleEventPublisher;
 import software.ulpgc.presence.architecture.model.event.ScheduleDefined;
 import software.ulpgc.presence.architecture.model.schedule.Schedule;
 import software.ulpgc.presence.architecture.model.schedule.WorkPattern;
-import software.ulpgc.presence.architecture.ports.ScheduleStore;
+import software.ulpgc.presence.architecture.ports.persistence.ScheduleStore;
 
 import java.time.Clock;
 

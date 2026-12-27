@@ -1,7 +1,7 @@
 package software.ulpgc.presence.architecture.events;
 
 import software.ulpgc.presence.architecture.model.event.ScheduleEvent;
-import software.ulpgc.presence.architecture.ports.ScheduleEventListener;
+import software.ulpgc.presence.architecture.ports.event.ScheduleEventListener;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
