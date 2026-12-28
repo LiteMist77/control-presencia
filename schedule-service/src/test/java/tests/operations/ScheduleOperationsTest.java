@@ -39,7 +39,7 @@ class ScheduleOperationsTest {
     private static final Instant Now = Instant.parse("2027-01-01T09:00:00Z");
     private static final LocalDate Monday = LocalDate.of(2027, 1, 4);
     private static final Period January = Period.between("2027-01-01", "2027-01-31");
-    private static final Person Ada = new Person("P1", "Ada");
+    private static final Person Ada = new Person("P1");
     private static final TimeSlot OfficeHours = TimeSlot.between("08:00", "15:00");
     private static final WorkPattern OfficePattern =
             new ContinuousPattern(EnumSet.range(DayOfWeek.MONDAY, DayOfWeek.FRIDAY), OfficeHours);

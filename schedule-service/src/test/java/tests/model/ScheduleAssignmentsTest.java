@@ -16,9 +16,9 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ScheduleAssignmentsTest {
-    private static final Person Ada = new Person("P1", "Ada");
-    private static final Person Alan = new Person("P2", "Alan");
-    private static final Team Kitchen = new Team("T1", "Kitchen", Set.of(Ada, Alan));
+    private static final Person Ada = new Person("P1");
+    private static final Person Alan = new Person("P2");
+    private static final Team Kitchen = new Team("Kitchen", Set.of(Ada, Alan));
     private static final Period January = Period.between("2027-01-01", "2027-01-31");
     private static final Period February = Period.between("2027-02-01", "2027-02-28");
     private static final LocalDate Date = LocalDate.of(2027, 1, 15);
