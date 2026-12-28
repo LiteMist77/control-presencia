@@ -7,7 +7,6 @@ import software.ulpgc.presence.architecture.domain.exception.ScheduleAlreadyExis
 import software.ulpgc.presence.architecture.domain.exception.ScheduleNotAssigned;
 import software.ulpgc.presence.architecture.domain.exception.ScheduleNotFound;
 import software.ulpgc.presence.architecture.domain.rules.ContinuousPattern;
-import software.ulpgc.presence.architecture.events.ScheduleEventPublisher;
 import software.ulpgc.presence.architecture.model.assignment.Period;
 import software.ulpgc.presence.architecture.model.assignment.Person;
 import software.ulpgc.presence.architecture.model.event.ScheduleAssigned;
@@ -21,6 +20,7 @@ import software.ulpgc.presence.architecture.operations.AssignScheduleOperation;
 import software.ulpgc.presence.architecture.operations.DefineScheduleOperation;
 import software.ulpgc.presence.architecture.operations.FindExpectedWorkdayOperation;
 import software.ulpgc.presence.architecture.operations.ListSchedulesOperation;
+import software.ulpgc.presence.infrastructure.adapters.event.ScheduleEventPublisher;
 import software.ulpgc.presence.infrastructure.adapters.persistence.MemoryAssignmentStore;
 import software.ulpgc.presence.infrastructure.adapters.persistence.MemoryScheduleStore;
 

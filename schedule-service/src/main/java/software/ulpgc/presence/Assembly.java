@@ -2,7 +2,6 @@ package software.ulpgc.presence;
 
 import io.javalin.Javalin;
 import io.javalin.json.JavalinGson;
-import software.ulpgc.presence.architecture.events.ScheduleEventPublisher;
 import software.ulpgc.presence.architecture.operations.AssignScheduleOperation;
 import software.ulpgc.presence.architecture.operations.CreateTeamOperation;
 import software.ulpgc.presence.architecture.operations.DefineScheduleOperation;
@@ -10,11 +9,13 @@ import software.ulpgc.presence.architecture.operations.FindExpectedWorkdayOperat
 import software.ulpgc.presence.architecture.operations.FindTeamOperation;
 import software.ulpgc.presence.architecture.operations.ListSchedulesOperation;
 import software.ulpgc.presence.architecture.operations.ListTeamsOperation;
+import software.ulpgc.presence.architecture.ports.event.EventPublisher;
 import software.ulpgc.presence.architecture.ports.persistence.AssignmentStore;
 import software.ulpgc.presence.architecture.ports.persistence.ScheduleStore;
 import software.ulpgc.presence.architecture.ports.persistence.TeamStore;
 import software.ulpgc.presence.infrastructure.adapters.deserializer.PatternJsonDeserializer;
 import software.ulpgc.presence.infrastructure.adapters.event.LoggingEventListener;
+import software.ulpgc.presence.infrastructure.adapters.event.ScheduleEventPublisher;
 import software.ulpgc.presence.infrastructure.adapters.http.ErrorRoutes;
 import software.ulpgc.presence.infrastructure.adapters.http.RequestReader;
 import software.ulpgc.presence.infrastructure.adapters.http.ScheduleOperations;
@@ -49,7 +50,7 @@ public final class Assembly {
         ScheduleStore schedules = new MemoryScheduleStore();
         TeamStore teams = new MemoryTeamStore();
         AssignmentStore assignments = new MemoryAssignmentStore();
-        ScheduleEventPublisher publisher = createPublisher();
+        EventPublisher publisher = createPublisher();
         Clock clock = Clock.systemUTC();
         return new ScheduleOperations(
                 new DefineScheduleOperation(schedules, publisher, clock),
@@ -62,7 +63,7 @@ public final class Assembly {
         );
     }
 
-    private static ScheduleEventPublisher createPublisher() {
+    private static EventPublisher createPublisher() {
         ScheduleEventPublisher publisher = new ScheduleEventPublisher();
         publisher.subscribe(new LoggingEventListener());
         return publisher;
