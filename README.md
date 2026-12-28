@@ -12,6 +12,13 @@ Each service is an independent Maven module with a single responsibility.
 |---|---|
 | `schedule-service` | Schedules, shifts, on-call duties and who follows each of them |
 
+## System architecture
+
+![System architecture](docs/diagrams/control-presencia.drawio.svg)
+
+A solid border is already built and a dashed one is planned. The class diagram of each service is in
+[docs/README.md](docs/README.md).
+
 ## Inside each service
 
 All the services have the same two layers, and dependencies always point inwards: `infrastructure` knows
