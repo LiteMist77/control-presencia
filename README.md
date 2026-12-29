@@ -11,13 +11,14 @@ Each service is an independent Maven module with a single responsibility.
 | Module | Responsibility |
 |---|---|
 | `schedule-service` | Schedules, shifts, on-call duties and who follows each of them |
+| `attendance-service` | Entries and exits, worked time, delays and early departures |
 
 ## System architecture
 
 ![System architecture](docs/diagrams/control-presencia.drawio.svg)
 
-A solid border is already built and a dashed one is planned. The class diagram of each service is in
-[docs/README.md](docs/README.md).
+A solid border is already built and a dashed one is planned. The diagram of each service is in
+[docs/diagrams](docs/diagrams/README.md).
 
 ## Inside each service
 
@@ -70,3 +71,25 @@ Any of them accepts `specialDays`, a list of `date` and `slots` that replace the
 
 Every error is `{"error": "reason"}`: `400` malformed request, `404` unknown schedule or team, or person without schedule,
 and `409` repeated name or overlapping assignment.
+
+## How a day is evaluated
+
+`attendance-service` compares the entries and exits of a person with the slots expected on that date. It has no web
+service yet.
+
+| Status | Meaning |
+|---|---|
+| `DayOff` | Nothing was expected |
+| `NotStarted` | It is still early to arrive |
+| `Absent` | More than 10 minutes late and nobody has seen the person |
+| `Working` | Inside now |
+| `Away` | Outside, but the schedule has not finished |
+| `Finished` | Outside, and the schedule has finished |
+| `MissingExit` | Still inside more than an hour after the end: the exit was forgotten |
+
+- **Delay**: from the start of a slot to the arrival. Up to 10 minutes are forgiven; from there on, all of them count.
+- **Early departure**: from the last exit to the end of the slot, once the slot has finished.
+- **Worked time**: the sum of the stays. A forgotten exit counts until the end of the schedule.
+- **Balance**: worked time minus expected time. Missing a whole slot of a split day appears here.
+- An entry belongs to a day from an hour before its first slot until the end of the last one, so a night shift belongs to
+  the day it starts.
