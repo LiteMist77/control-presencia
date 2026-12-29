@@ -82,6 +82,15 @@ class AttendanceOperationsTest {
     }
 
     @Test
+    void someone_who_arrives_very_early_is_not_absent() {
+        record(PunchType.Entry, at("05:30"));
+
+        DayReport report = findDayReport(at("09:00")).execute(new FindDayReportOperation.Input("ada", Monday));
+
+        assertEquals(DayStatus.Working, report.status());
+    }
+
+    @Test
     void a_period_has_a_report_for_each_day() {
         FindPeriodReportOperation findPeriodReport = new FindPeriodReportOperation(findDayReport(at("16:00")));
 

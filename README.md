@@ -91,5 +91,5 @@ service yet.
 - **Early departure**: from the last exit to the end of the slot, once the slot has finished.
 - **Worked time**: the sum of the stays. A forgotten exit counts until the end of the schedule.
 - **Balance**: worked time minus expected time. Missing a whole slot of a split day appears here.
-- An entry belongs to a day from an hour before its first slot until the end of the last one, so a night shift belongs to
-  the day it starts.
+- An entry belongs to a day from three hours before its first slot until the end of the last one, so a night shift belongs
+  to the day it starts.

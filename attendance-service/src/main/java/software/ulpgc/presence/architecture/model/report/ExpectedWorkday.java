@@ -9,7 +9,7 @@ import java.util.Comparator;
 import java.util.List;
 
 public record ExpectedWorkday(LocalDate date, TimeRange calendarDay, List<TimeRange> slots) {
-    private static final Duration EarlyEntryMargin = Duration.ofHours(1);
+    private static final Duration EarlyEntryMargin = Duration.ofHours(3);
 
     public ExpectedWorkday {
         slots = slots.stream().sorted(Comparator.comparing(TimeRange::start)).toList();
