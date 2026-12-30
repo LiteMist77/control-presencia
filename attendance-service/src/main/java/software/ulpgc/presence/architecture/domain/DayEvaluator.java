@@ -39,7 +39,8 @@ public final class DayEvaluator {
                 workday.expectedTime(),
                 totalDuration(stays),
                 lateArrival.measureAll(workday.slots(), stays),
-                earlyDeparture.measureAll(workday.slotsEndedBy(now), stays)
+                earlyDeparture.measureAll(workday.slotsEndedBy(now), stays),
+                List.of()
         );
     }
 

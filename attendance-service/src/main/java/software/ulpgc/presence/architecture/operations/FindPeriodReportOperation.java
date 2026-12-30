@@ -2,30 +2,22 @@ package software.ulpgc.presence.architecture.operations;
 
 import software.ulpgc.presence.architecture.Operation;
 import software.ulpgc.presence.architecture.model.report.DayReport;
+import software.ulpgc.presence.architecture.operations.support.DayReporter;
+import software.ulpgc.presence.architecture.operations.support.PersonPeriod;
 
-import java.time.LocalDate;
 import java.util.List;
 
-public final class FindPeriodReportOperation implements Operation<FindPeriodReportOperation.Input, List<DayReport>> {
-    private final FindDayReportOperation findDayReport;
+public final class FindPeriodReportOperation implements Operation<PersonPeriod, List<DayReport>> {
+    private final DayReporter reporter;
 
-    public FindPeriodReportOperation(FindDayReportOperation findDayReport) {
-        this.findDayReport = findDayReport;
+    public FindPeriodReportOperation(DayReporter reporter) {
+        this.reporter = reporter;
     }
 
     @Override
-    public List<DayReport> execute(Input input) {
-        return input.firstDay().datesUntil(input.lastDay().plusDays(1))
-                .map(date -> findDayReport.execute(new FindDayReportOperation.Input(input.personId(), date)))
+    public List<DayReport> execute(PersonPeriod input) {
+        return input.period().days()
+                .flatMap(date -> reporter.findReport(input.personId(), date).stream())
                 .toList();
-    }
-
-    public record Input(String personId, LocalDate firstDay, LocalDate lastDay) {
-        private static final int MaxDays = 366;
-
-        public Input {
-            if (lastDay.isBefore(firstDay)) throw new IllegalArgumentException("A period cannot end before it starts");
-            if (!lastDay.isBefore(firstDay.plusDays(MaxDays))) throw new IllegalArgumentException("A period lasts a year at most");
-        }
     }
 }
