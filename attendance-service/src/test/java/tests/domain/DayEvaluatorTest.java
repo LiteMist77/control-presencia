@@ -30,7 +30,7 @@ class DayEvaluatorTest {
         DayReport report = evaluate(Office, at("18:00"), entry(at("08:00")), exit(at("15:00")));
 
         assertEquals(new DayReport("ada", Monday, DayStatus.Finished,
-                Duration.ofHours(7), Duration.ofHours(7), Duration.ZERO, Duration.ZERO), report);
+                Duration.ofHours(7), Duration.ofHours(7), Duration.ZERO, Duration.ZERO, List.of()), report);
         assertEquals(Duration.ZERO, report.balance());
     }
 
