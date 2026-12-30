@@ -18,6 +18,6 @@ Defines the schedules, with one class for each type, and remembers which person 
 ## attendance-service
 
 Records the entries and exits, and compares them with the expected workday to know the worked time, the delays and the
-early departures. It has no web service yet.
+early departures. It asks `schedule-service` for the expected workday, and an incident can justify an absence.
 
 ![Architecture of attendance-service](attendance-service/attendance-service.drawio.svg)
